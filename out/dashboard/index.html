@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <p class="brand"><span class="dot" aria-hidden="true"></span> Token Radar</p>
+    <p class="meta"><span id="metaAsOf"></span><span>DefiLlama protocol index</span><span>radar-2 model</span></p>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span id="watchCount"></span> watchlist protocols, ranked by implied value</h1>
+      <p class="lede">The watchlist is the floor: every protocol with at least $50M of TVL and no
+      token on record. The early radar adds <span id="earlyCount"></span> pre-token protocols below
+      that floor. Implied value is a model, not a promise.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Watchlist covered</dt><dd id="statCovered"></dd></div>
+      <div><dt>Pre-token rows scored</dt><dd id="statRows"></dd></div>
+      <div><dt>Early rows below the floor</dt><dd id="statEarly"></dd></div>
+      <div><dt>Live-token protocols set aside</dt><dd id="statLive"></dd></div>
+    </dl>
+  </section>
+
+  <section class="filters" aria-label="Filter the board">
+    <label class="field">Search
+      <input id="q" type="search" placeholder="Search name, category or chain" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="cat"></select>
+    </label>
+    <div class="field">Token status
+      <div class="segment" role="group" aria-label="Token status">
+        <button id="viewPre" type="button" aria-pressed="true">Pre-token</button>
+        <button id="viewLive" type="button" aria-pressed="false">Live token</button>
+      </div>
+    </div>
+    <p class="shown"><span id="shownCount"></span> rows shown</p>
+  </section>
+
+  <section class="board">
+    <table>
+      <caption id="tableCaption"></caption>
+      <thead>
+        <tr id="headRow"></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="emptyNote" class="empty" hidden>No protocols match this filter.</p>
+  </section>
+
+  <section class="method" aria-label="How the model scores a protocol">
+    <h2>How radar-2 scores a protocol</h2>
+    <p>Implied value is TVL times a category multiple, times growth, times maturity, times
+    breadth. The category multiple is the median market-cap/TVL ratio of the live-token protocols
+    in the same category, where at least five of them trade; otherwise the market-wide median,
+    clamped to 0.05&ndash;0.60. Growth follows the seven-day TVL change, maturity follows how long
+    the protocol has run with no token on record, and breadth follows how many chains it is on.
+    The same function scores every row, and the detail view recomputes the row from these figures.
+    A protocol is described as recording no token, never as having none.</p>
+    <table class="calibration">
+      <caption>Category calibration, computed from this snapshot at run time</caption>
+      <thead>
+        <tr><th>Category</th><th>Live comparables</th><th>Category median</th><th>Multiple used</th></tr>
+      </thead>
+      <tbody id="calibration"></tbody>
+    </table>
+    <p class="foot">Live-token protocols are set aside with their market caps shown: the market&rsquo;s own
+    value, not a model&rsquo;s. Snapshot <span id="footAsOf"></span>, DefiLlama protocol index.</p>
+  </section>
+</div>
+
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="detail" class="detail" aria-label="Protocol detail" hidden>
+  <div class="detail-head">
+    <p id="detailRank"></p>
+    <button id="detailClose" type="button">Close</button>
+  </div>
+  <div id="detailBody"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
